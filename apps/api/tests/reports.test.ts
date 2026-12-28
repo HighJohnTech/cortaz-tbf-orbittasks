@@ -38,11 +38,7 @@ describe('reports', () => {
     expect(done).toHaveLength(2);
   });
 
-  // FLAKY TEST.
-  // Races a randomized timer (50–250 ms) against a fixed 150ms timer.
-  // Passes only when the random side beats the fixed side — roughly 50%
-  // of the time. Workshop 2 students will identify this as a
-  // timing-dependent race condition.
+  // Both timers are fixed (50 ms and 150 ms), so the fast one always wins.
   it('processes async events within budget', async () => {
     const fast = new Promise<string>((r) => {
       setTimeout(() => r('fast'), 50);
